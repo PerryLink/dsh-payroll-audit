@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: el nombre y las frases de valor a la izquierda; a la derecha, la fila 2 de una hoja de nómina — la base declarada de 7.000 queda por debajo del mínimo de 7.270 para Pekín 2026-07, impacto de 67,50 CNY/mes; debajo, el recuento de cuatro estados y los elementos no verificados">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: el nombre y las frases de valor a la izquierda; a la derecha, la fila 2 de una hoja de nómina — la base declarada de 7.000 queda por debajo del mínimo de 7.270 para Pekín 2026-07, impacto de 67,50 CNY/mes; debajo, el recuento de cuatro estados y los elementos no verificados">
 </picture>
 
 # dsh-payroll-audit
@@ -44,11 +44,11 @@ El veredicto es deliberadamente de cuatro estados: `pass`, `pass_with_gaps`, `re
 Solo comprueba aritmética y consistencia de campos: no presenta nada, no sustituye la liquidación del organismo gestor y no determina la relación laboral.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="Estructura de dsh-payroll-audit: las filas de nómina y el paquete de reglas/parámetros entran por la izquierda; en el centro, 28 columnas derivadas y 17 reglas; a la derecha, la escalera de veredictos de cuatro estados, donde el canal no ejecutado entra en pass_with_gaps y no puede llegar a pass; el orden del informe recorre la parte inferior">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="Estructura de dsh-payroll-audit: las filas de nómina y el paquete de reglas/parámetros entran por la izquierda; en el centro, 28 columnas derivadas y 17 reglas; a la derecha, la escalera de veredictos de cuatro estados, donde el canal no ejecutado entra en pass_with_gaps y no puede llegar a pass; el orden del informe recorre la parte inferior">
 </picture>
 
-![dsh-payroll-audit: ejecución real de terminal](docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

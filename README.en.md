@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: the plugin name and its value lines on the left; on the right, row 2 of a payroll sheet — the declared base of 7,000 sits below the Beijing 2026-07 floor of 7,270, impact 67.50 CNY/month, with the four-state tally and unchecked items below">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: the plugin name and its value lines on the left; on the right, row 2 of a payroll sheet — the declared base of 7,000 sits below the Beijing 2026-07 floor of 7,270, impact 67.50 CNY/month, with the four-state tally and unchecked items below">
 </picture>
 
 # dsh-payroll-audit
@@ -46,11 +46,11 @@ The verdict is deliberately four-valued: `pass`, `pass_with_gaps`, `review`, `fa
 It is an arithmetic and field-consistency check only: it does not file anything, does not replace the social-insurance agency's own assessment, and does not determine the employment relationship.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit structure: payroll rows and the rule pack/parameter document enter from the left; 28 derived columns and 17 rules sit in the middle; on the right a four-state verdict staircase, where the unchecked channel enters at pass_with_gaps and cannot reach pass; the report order runs along the bottom">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit structure: payroll rows and the rule pack/parameter document enter from the left; 28 derived columns and 17 rules sit in the middle; on the right a four-state verdict staircase, where the unchecked channel enters at pass_with_gaps and cannot reach pass; the report order runs along the bottom">
 </picture>
 
-![dsh-payroll-audit: real terminal run](docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

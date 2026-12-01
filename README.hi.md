@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-hero-en-dark.webp">
-  <img src="docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: बाईं ओर प्लगइन का नाम और मूल्य पंक्तियाँ; दाईं ओर पेरोल शीट की दूसरी पंक्ति — घोषित आधार 7,000 बीजिंग 2026-07 की निचली सीमा 7,270 से नीचे है, प्रभाव 67.50 CNY/माह; नीचे चार-स्थिति गणना और असत्यापित मदें">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: बाईं ओर प्लगइन का नाम और मूल्य पंक्तियाँ; दाईं ओर पेरोल शीट की दूसरी पंक्ति — घोषित आधार 7,000 बीजिंग 2026-07 की निचली सीमा 7,270 से नीचे है, प्रभाव 67.50 CNY/माह; नीचे चार-स्थिति गणना और असत्यापित मदें">
 </picture>
 
 # dsh-payroll-audit
@@ -44,11 +44,11 @@ dsh plugin --profile <name> add dsh-payroll-audit
 यह केवल अंकगणित और फ़ील्ड-संगति की जाँच है: कुछ दाखिल नहीं करता, सामाजिक बीमा एजेंसी के निर्धारण का विकल्प नहीं है, और रोज़गार संबंध तय नहीं करता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit संरचना: बाईं ओर पेरोल पंक्तियाँ और नियम पैक/पैरामीटर; बीच में 28 व्युत्पन्न कॉलम और 17 नियम; दाईं ओर चार-स्थिति निर्णय सीढ़ी, जहाँ असत्यापित चैनल pass_with_gaps में प्रवेश करता है और pass तक नहीं पहुँच सकता; नीचे रिपोर्ट क्रम">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit संरचना: बाईं ओर पेरोल पंक्तियाँ और नियम पैक/पैरामीटर; बीच में 28 व्युत्पन्न कॉलम और 17 नियम; दाईं ओर चार-स्थिति निर्णय सीढ़ी, जहाँ असत्यापित चैनल pass_with_gaps में प्रवेश करता है और pass तक नहीं पहुँच सकता; नीचे रिपोर्ट क्रम">
 </picture>
 
-![dsh-payroll-audit का असली टर्मिनल रन](docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

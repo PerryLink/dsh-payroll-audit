@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-payroll-audit-hero-zh-light.webp" width="100%" alt="dsh-payroll-audit 配图：左侧是插件名与价值句；右侧是一张工资表的第二行——申报基数 7,000 落在 2026-07 北京下限 7,270 之外，影响 67.50 元，下面是四态统计与未核验项">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-zh-light.webp" width="100%" alt="dsh-payroll-audit 配图：左侧是插件名与价值句；右侧是一张工资表的第二行——申报基数 7,000 落在 2026-07 北京下限 7,270 之外，影响 67.50 元，下面是四态统计与未核验项">
 </picture>
 
 # dsh-payroll-audit
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-payroll-audit
 
 ## 它是什么
 
-![dsh-payroll-audit 真实终端运行](docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -50,8 +50,8 @@ dsh plugin --profile <name> add dsh-payroll-audit
 它只做算术与字段一致性核对：不代申报、不替代社保经办机构核定、不判断用工关系。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit 结构图：左侧是工资表与规则包/参数两路输入，中间是 28 个派生列与 17 条规则，右侧是四态判定阶梯——未执行的规则从 pass_with_gaps 侧进入，不能到达 pass；底部是报告顺序">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit 结构图：左侧是工资表与规则包/参数两路输入，中间是 28 个派生列与 17 条规则，右侧是四态判定阶梯——未执行的规则从 pass_with_gaps 侧进入，不能到达 pass；底部是报告顺序">
 </picture>
 
 ## 三步上手
