@@ -7,13 +7,13 @@
 
 # dsh-payroll-audit
 
-当前版本 `0.1.6`。
+当前版本 `0.1.7`。
 
 **把工资表逐条核到已公开的社保、公积金与个税参数上——差异、依据与金额一次说清。**
 
 面向 DeepSeek Harness 的算薪核对插件，给薪酬、人事与财务用：读一张工资表，逐行核对缴费基数、费率、险种、应发实发勾稽与个税累计预扣；参数没取到就明确标为未核验，绝不把「没查」写成「合规」。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

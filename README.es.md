@@ -11,7 +11,9 @@
 
 Un plugin de auditoría de nómina para DeepSeek Harness, pensado para nóminas, RR. HH. y finanzas: le das una hoja de nómina y comprueba en cada fila la base de cotización, los tipos, la cobertura de seguros, el encadenamiento bruto-neto y la retención acumulada. Un parámetro que nunca se obtuvo se informa como no verificado: «no comprobado» nunca se presenta como «cumple».
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness.
+
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
