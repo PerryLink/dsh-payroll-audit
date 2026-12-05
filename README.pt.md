@@ -11,8 +11,6 @@
 
 Um plugin de auditoria de folha de pagamento para o DeepSeek Harness, feito para folha, RH e finanças: você entrega uma folha e ele confere em cada linha a base de contribuição, as alíquotas, a cobertura de seguros, a conta bruto-líquido e a retenção acumulada. Parâmetro que nunca foi obtido é reportado como não verificado: «não conferido» nunca é apresentado como «em conformidade».
 
-Última verificação: DeepSeek Harness.
-
 Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
