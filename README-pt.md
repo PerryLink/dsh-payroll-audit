@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: o nome e as frases de valor à esquerda; à direita, a linha 2 de uma folha de pagamento — a base declarada de 7.000 fica abaixo do piso de 7.270 para Pequim 2026-07, impacto de 67,50 CNY/mês; abaixo, a contagem de quatro estados e os itens não verificados">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-payroll-audit: a chamada payroll_audit expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>payroll_audit</code> — o caminho do CSV de folha e o período <code>2026-07</code> como entrada e o relatório Markdown real que a ferramenta devolveu como saída: Pequim <code>social-bj-2026 v0.1.0</code> (17 regras) sobre 3 linhas — 2 reprovadas / 1 aprovada com lacunas / 0 aprovadas; dois achados: base declarada de Li Na 7000 abaixo do mínimo 7270 (cerca de 67,50 CNY/mês) e contribuição patronal de pensões de Wang Qiang fora da taxa de 16% (cerca de -100,00 CNY/mês); mais 15 itens não verificados e 4 lacunas de parâmetros. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-payroll-audit
+
+Versão atual `0.1.12`.
 
 **Confira uma folha de pagamento linha por linha contra parâmetros publicados de previdência, fundo de garantia e imposto de renda — cada diferença com motivo, cláusula e valor.**
 
@@ -284,6 +285,8 @@ Estrutura:
 | `tests/` | vitest: regras, parâmetros, expressões e semântica de limites |
 | `scripts/` | Quatro portas: autossuficiência, lockfile, sincronia de README, citações |
 | `docs/assets/` | Figuras do README e material de demonstração |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 As figuras são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python): quatro hero WebP (zh/en × claro/escuro) e dois SVG flow-v5, a partir do pacote de regras e da amostra incluídos. Rode de novo com `python scripts/gen-readme-assets.py`.
 

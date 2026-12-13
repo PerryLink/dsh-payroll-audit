@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: बाईं ओर प्लगइन का नाम और मूल्य पंक्तियाँ; दाईं ओर पेरोल शीट की दूसरी पंक्ति — घोषित आधार 7,000 बीजिंग 2026-07 की निचली सीमा 7,270 से नीचे है, प्रभाव 67.50 CNY/माह; नीचे चार-स्थिति गणना और असत्यापित मदें">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-payroll-audit का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में payroll_audit कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>payroll_audit</code> टूल-परिणाम का Web UI रेंडर — इनपुट में पेरोल CSV का पाथ और अवधि <code>2026-07</code>, आउटपुट में टूल द्वारा वास्तविक रूप से लौटाई गई Markdown जाँच रिपोर्ट: बीजिंग <code>social-bj-2026 v0.1.0</code> (17 नियम) 3 पंक्तियों पर — 2 असफल / 1 अनुपालक पर अपरीक्षित मदों सहित / 0 अनुपालक; दो अंतर — ली ना का घोषित आधार 7000 न्यूनतम 7270 से नीचे (लगभग 67.50 CNY/माह) और वांग छियांग का नियोक्ता पेंशन अंशदान 16% दर से मेल नहीं खाता (लगभग -100.00 CNY/माह); साथ ही 15 अपरीक्षित मदें और 4 पैरामीटर अंतराल। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-payroll-audit
+
+वर्तमान संस्करण `0.1.12`।
 
 **पेरोल शीट को प्रकाशित सामाजिक बीमा, हाउसिंग फंड और आयकर पैरामीटर पर पंक्ति-दर-पंक्ति जाँचें — हर अंतर के साथ कारण, धारा और राशि।**
 
@@ -284,6 +285,8 @@ pnpm pack
 | `tests/` | vitest: नियम, पैरामीटर, अभिव्यक्तियाँ और सीमा अर्थशास्त्र |
 | `scripts/` | चार गेट: self-contained, lockfile, README सिंक, उद्धरण |
 | `docs/assets/` | README चित्र और डेमो सामग्री |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python): चार hero WebP (zh/en × हल्का/गहरा) और दो flow-v5 SVG, जो साथ आए नियम पैक और नमूने से लिए गए हैं। दोबारा चलाएँ: `python scripts/gen-readme-assets.py`.
 

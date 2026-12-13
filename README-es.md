@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-en-light.webp" width="100%" alt="dsh-payroll-audit: el nombre y las frases de valor a la izquierda; a la derecha, la fila 2 de una hoja de nómina — la base declarada de 7.000 queda por debajo del mínimo de 7.270 para Pekín 2026-07, impacto de 67,50 CNY/mes; debajo, el recuento de cuatro estados y los elementos no verificados">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-payroll-audit: la llamada payroll_audit expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>payroll_audit</code> — la ruta del CSV de nómina y el periodo <code>2026-07</code> como entrada y el informe Markdown real que devolvió la herramienta como salida: Pekín <code>social-bj-2026 v0.1.0</code> (17 reglas) sobre 3 filas — 2 no conformes / 1 conforme con lagunas / 0 conformes; dos hallazgos: base declarada de Li Na 7000 por debajo del mínimo 7270 (unos 67,50 CNY/mes) y cotización patronal de pensiones de Wang Qiang fuera del tipo del 16% (unos -100,00 CNY/mes); además 15 elementos sin verificar y 4 lagunas de parámetros. La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-payroll-audit
+
+Versión actual `0.1.12`.
 
 **Verifica una hoja de nómina línea por línea contra parámetros publicados de seguridad social, fondo de vivienda e impuesto sobre la renta: cada diferencia con su motivo, su cláusula y su importe.**
 
@@ -284,6 +285,8 @@ Estructura:
 | `tests/` | vitest: reglas, parámetros, expresiones y semántica de límites |
 | `scripts/` | Cuatro puertas: autocontenido, lockfile, sincronía de README, citas |
 | `docs/assets/` | Figuras del README y material de demostración |
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las figuras las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python): cuatro hero WebP (zh/en × claro/oscuro) y dos SVG flow-v5, a partir del paquete de reglas y la muestra incluidos. Vuelve a ejecutarlo con `python scripts/gen-readme-assets.py`.
 

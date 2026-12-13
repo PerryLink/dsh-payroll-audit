@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-hero-zh-light.webp" width="100%" alt="dsh-payroll-audit 配图：左侧是插件名与价值句；右侧是一张工资表的第二行——申报基数 7,000 落在 2026-07 北京下限 7,270 之外，影响 67.50 元，下面是四态统计与未核验项">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-payroll-audit 真实工具结果卡片：DeepSeek Harness Web UI 中 payroll_audit 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>payroll_audit</code> 工具结果的真实渲染——输入为工资表 CSV 绝对路径与期间 <code>2026-07</code>，输出为工具真实返回的 Markdown 核验报告：北京 <code>social-bj-2026 v0.1.0</code>（17 条规则）核对 3 行，不通过 2 / 通过但有未核验项 1 / 通过 0；差异 2 条——李娜申报基数 7000 低于下限 7270（影响约 67.50 CNY/月）、王强养老单位缴费与 16% 费率不符（影响约 -100.00 CNY/月）；另有 15 项未核验与 4 个参数缺口。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-payroll-audit
 
-当前版本 `0.1.11`。
+当前版本 `0.1.12`。
 
 **把工资表逐条核到已公开的社保、公积金与个税参数上——差异、依据与金额一次说清。**
 
@@ -286,6 +285,8 @@ pnpm pack
 | `tests/` | vitest：规则、参数、表达式与边界语义 |
 | `scripts/` | 自包含、锁文件、README 同步、引文四项门禁 |
 | `docs/assets/` | README 配图与演示素材 |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python）：4 张 hero WebP（zh/en × 深浅）与 2 张 flow-v5 SVG，数据取自仓内规则包与样例。复跑：`python scripts/gen-readme-assets.py`。
 

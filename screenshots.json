@@ -12,5 +12,38 @@
     "alt": "Animated dsh-payroll-audit terminal session",
     "caption": "Illustrative mockup: The same `pnpm test` run — 25/25 tests passed — assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-payroll-audit real tool-result card: the payroll_audit call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the payroll_audit tool result from a fixture session built with the plugin's real output on the shipped three-row synthetic payroll (period 2026-07, Beijing social-bj-2026 v0.1.0 pack, 17 rules) — 2 fail / 1 pass with gaps / 0 pass, the two real findings (Li Na declared base 7000 below the 7270 floor, about 67.50 CNY/month; Wang Qiang employer pension payment off the 16% rate, about -100.00 CNY/month), 15 unchecked items and 4 parameter gaps. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:07:06.976Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-n/toolview-payroll-20261213/session.v4.jsonl",
+    "session_id": "toolview-payroll-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-n/scripts/capture-real-n.mjs <token-url-file> fixtures-n/plan-payroll.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"payroll_audit\"]",
+      "card_state_ok": "[data-tool=\"payroll_audit\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"payroll_audit\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 1 real tool call (payroll_audit on the shipped samples/quickstart/input/payroll-2026-07.csv for period 2026-07); the capture expands the single [data-tool=\"payroll_audit\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"payroll_audit\" and the real Markdown report heading \"# 算薪核验\"",
+      "output section is the tool's real render() Markdown report: \"结果统计：不通过 2 · 需人工确认 0 · 通过但有未核验项 1 · 通过 0\"",
+      "output contains the real Beijing rule pack \"social-bj-2026 v0.1.0\" and \"17 条规则\"",
+      "output contains both real findings: \"SI_BASE_BELOW_FLOOR\" (申报基数 7000 低于下限 7270, 影响约 67.50 CNY/month) and \"SI_PENSION_EMPLOYER_MISMATCH\" (影响约 -100.00 CNY/month)",
+      "output contains the real unchecked section (15 unchecked items) and the four parameter gaps (medical / maternity / injury / minimum_wage)",
+      "the final assistant summary states the real quickstart numbers: 3 rows, fail 2 / pass_with_gaps 1 / review 0 / pass 0, 2 findings, 15 unchecked items, 4 parameter gaps",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "bfa0cb15b473c01620500a467994782ad97ff903a1721ace95e1a1a883489fa1",
+    "image_bytes": 171987
   }
 ]

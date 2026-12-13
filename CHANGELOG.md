@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `payroll_audit` output on the shipped `samples/quickstart/input/payroll-2026-07.csv` for period 2026-07 (Beijing social-bj-2026 v0.1.0 pack, 17 rules; 3 rows — 2 fail / 1 pass with gaps / 0 pass; findings SI_BASE_BELOW_FLOOR and SI_PENSION_EMPLOYER_MISMATCH; 15 unchecked items; 4 parameter gaps). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines (zh / en / es / pt / hi) synced to 0.1.12 (the Spanish / Portuguese / Hindi READMEs gain their missing current-version line). Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.1.11] - 2026-12-13
 
 ### Changed
