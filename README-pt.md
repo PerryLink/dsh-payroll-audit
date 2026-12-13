@@ -48,9 +48,9 @@ Ele só confere aritmética e consistência de campos: não transmite nada, não
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-payroll-audit: as linhas da folha e o pacote de regras/parâmetros entram pela esquerda; no centro, 28 colunas derivadas e 17 regras; à direita, a escada de veredictos de quatro estados, onde o canal não executado entra em pass_with_gaps e não pode chegar a pass; a ordem do relatório percorre a parte inferior">
 </picture>
 
-![dsh-payroll-audit: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 

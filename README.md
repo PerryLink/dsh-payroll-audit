@@ -7,7 +7,7 @@
 
 # dsh-payroll-audit
 
-当前版本 `0.1.10`。
+当前版本 `0.1.11`。
 
 **把工资表逐条核到已公开的社保、公积金与个税参数上——差异、依据与金额一次说清。**
 
@@ -39,9 +39,9 @@ dsh plugin --profile <name> add dsh-payroll-audit
 
 ## 它是什么
 
-![dsh-payroll-audit 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 给它一张工资表（一人一行），`dsh-payroll-audit` 就按规则包逐行算出应缴、应扣与应发，再拿已公开的社保、公积金与个税参数逐条比对：申报基数是否落在城市上下限内、缴费金额是否等于基数乘已公布费率、应发减扣款是否等于实发、个税累计预扣是否重算得上。每条差异都带 `reason_code`、严重度、影响金额和条款引文。
 

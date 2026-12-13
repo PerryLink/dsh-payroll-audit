@@ -7,7 +7,7 @@
 
 # dsh-payroll-audit
 
-Current version `0.1.10`.
+Current version `0.1.11`.
 
 **Check a payroll sheet line by line against published social-insurance, housing-fund and income-tax parameters — every difference with its reason, clause and amount.**
 
@@ -50,9 +50,9 @@ It is an arithmetic and field-consistency check only: it does not file anything,
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit structure: payroll rows and the rule pack/parameter document enter from the left; 28 derived columns and 17 rules sit in the middle; on the right a four-state verdict staircase, where the unchecked channel enters at pass_with_gaps and cannot reach pass; the report order runs along the bottom">
 </picture>
 
-![dsh-payroll-audit: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 

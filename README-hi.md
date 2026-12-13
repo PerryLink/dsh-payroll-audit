@@ -48,9 +48,9 @@ dsh plugin --profile <name> add dsh-payroll-audit
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-flow-v5-light.svg" width="100%" alt="dsh-payroll-audit संरचना: बाईं ओर पेरोल पंक्तियाँ और नियम पैक/पैरामीटर; बीच में 28 व्युत्पन्न कॉलम और 17 नियम; दाईं ओर चार-स्थिति निर्णय सीढ़ी, जहाँ असत्यापित चैनल pass_with_gaps में प्रवेश करता है और pass तक नहीं पहुँच सकता; नीचे रिपोर्ट क्रम">
 </picture>
 
-![dsh-payroll-audit का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
+![dsh-payroll-audit का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 
