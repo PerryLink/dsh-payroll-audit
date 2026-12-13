@@ -7,7 +7,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README.en.md']
+const FILES = ['README.md', 'README-en.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-payroll-audit'
 
 const failures = []
