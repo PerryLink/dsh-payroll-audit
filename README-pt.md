@@ -6,7 +6,7 @@
 
 # dsh-payroll-audit
 
-Versão atual `0.1.12`.
+Versão atual `0.1.13`.
 
 **Confira uma folha de pagamento linha por linha contra parâmetros publicados de previdência, fundo de garantia e imposto de renda — cada diferença com motivo, cláusula e valor.**
 
