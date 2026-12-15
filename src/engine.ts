@@ -33,6 +33,8 @@ export interface Comparison {
   value?: unknown
   /** Derived column or field to compare against. */
   ref?: string
+  /** Absolute tolerance for equality comparisons (in the field's units). */
+  tol?: number
 }
 
 /** A condition tree: a comparison, or a group of them. */
@@ -59,6 +61,23 @@ export interface Rule {
   note?: string
 }
 
+/** An input mode declared by the pack; it caps the row verdict. */
+export interface ModeDef {
+  id: string
+  label: string
+  detectedWhen: string[]
+  requiredCoverage: string[]
+  verdictCap: 'pass' | 'pass_with_gaps' | 'review' | 'fail'
+}
+
+/** One declared coverage item: all `requires` fields must be present to count as checked. */
+export interface CoverageDef {
+  id: string
+  title: string
+  requires: string[]
+  optional: boolean
+}
+
 /** A loaded rule pack. */
 export interface RulePack {
   id: string
@@ -69,6 +88,10 @@ export interface RulePack {
   periodScope: string[]
   rules: Rule[]
   derived: { name: string; expr: string }[]
+  /** Input modes declared by the pack (partial declaration is checked, not assumed). */
+  modes: ModeDef[]
+  /** Coverage declarations: missing required fields become unchecked items. */
+  coverage: CoverageDef[]
   /** Citation table, by id. */
   citations: Map<string, { source: string; locator: string; quote: string }>
   /** Rule ids disabled because a parameter is missing. */
@@ -185,6 +208,31 @@ export function loadRulePack(yaml: string): RulePack {
     return { name: String(entry.name ?? ''), expr: String(entry.expr ?? '') }
   })
 
+  const rawModes = parsed.modes !== null && typeof parsed.modes === 'object' && !Array.isArray(parsed.modes)
+    ? (parsed.modes as Record<string, unknown>)
+    : {}
+  const modes: ModeDef[] = Object.entries(rawModes).map(([id, raw]) => {
+    const entry = raw as Record<string, unknown>
+    const cap = String(entry.verdict_cap ?? 'pass_with_gaps')
+    return {
+      id,
+      label: String(entry.label ?? id),
+      detectedWhen: Array.isArray(entry.detected_when) ? entry.detected_when.map(String) : [],
+      requiredCoverage: Array.isArray(entry.required_coverage) ? entry.required_coverage.map(String) : [],
+      verdictCap: cap === 'pass' || cap === 'review' || cap === 'fail' ? cap : 'pass_with_gaps',
+    }
+  })
+
+  const coverage: CoverageDef[] = (Array.isArray(parsed.coverage) ? parsed.coverage : []).map((raw) => {
+    const entry = raw as Record<string, unknown>
+    return {
+      id: String(entry.id ?? ''),
+      title: String(entry.title ?? entry.id ?? ''),
+      requires: Array.isArray(entry.requires) ? entry.requires.map(String) : [],
+      optional: entry.optional === true,
+    }
+  })
+
   const citations = new Map<string, { source: string; locator: string; quote: string }>()
   for (const raw of Array.isArray(parsed.citations) ? parsed.citations : []) {
     const entry = raw as Record<string, unknown>
@@ -222,6 +270,8 @@ export function loadRulePack(yaml: string): RulePack {
     periodScope: Array.isArray(parsed.period_scope) ? parsed.period_scope.map(String) : [],
     rules,
     derived,
+    modes,
+    coverage,
     citations,
     blockedByGap: new Map(),
     disabled,
@@ -298,6 +348,7 @@ function test(condition: Condition, context: EvalContext, raw: Record<string, st
     }
     default: {
       if (left === undefined || typeof right !== 'number') return undefined
+      const tol = typeof condition.tol === 'number' && Number.isFinite(condition.tol) && condition.tol >= 0 ? condition.tol : 0
       switch (condition.op) {
         case '<':
           return left < right
@@ -308,9 +359,9 @@ function test(condition: Condition, context: EvalContext, raw: Record<string, st
         case '>=':
           return left >= right
         case '==':
-          return left === right
+          return Math.abs(left - right) <= tol
         case '!=':
-          return left !== right
+          return Math.abs(left - right) > tol
         default:
           throw new RulePackError(`不支持的比较运算符 ${condition.op}`)
       }
@@ -514,6 +565,26 @@ export function audit(pack: RulePack, params: Params, rows: Record<string, strin
         note: rule.note ?? '',
       })
       if (!reasonCodes.includes(rule.then.reason_code)) reasonCodes.push(rule.then.reason_code)
+    }
+
+    // Coverage and input mode are declared by the pack. A missing required
+    // field is an unchecked item, not a silent pass; a partial mode caps the
+    // verdict even if every executed rule passed.
+    const present = (field: string): boolean => raw[field] !== undefined && raw[field] !== ''
+    for (const item of pack.coverage) {
+      const missingFields = item.requires.filter((field) => !present(field))
+      if (missingFields.length > 0 && !item.optional) {
+        unchecked.push({
+          ruleId: `coverage:${item.id}`,
+          reason: `覆盖项未核验：${item.title}（缺少 ${missingFields.join('、')}）`,
+        })
+      }
+    }
+    const detectedMode = pack.modes
+      .filter((mode) => mode.detectedWhen.length > 0 && mode.detectedWhen.every(present))
+      .sort((a, b) => b.detectedWhen.length - a.detectedWhen.length)[0]
+    if (detectedMode !== undefined && detectedMode.verdictCap === 'pass_with_gaps') {
+      unchecked.push({ ruleId: `mode:${detectedMode.id}`, reason: `输入模式 ${detectedMode.label}：最多只能判为通过但有未核验项` })
     }
 
     const effective = rowOutcomes.filter((item) => item.verdict === 'fail' || item.verdict === 'pass' || item.verdict === 'review')

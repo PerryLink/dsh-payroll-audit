@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-payroll-audit/main/docs/assets/dsh-payroll-audit-tool-card-2026-12-13.png" width="100%" alt="dsh-payroll-audit real tool-result card: the payroll_audit call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
 
-<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>payroll_audit</code> tool result — the payroll CSV path and period <code>2026-07</code> as input and the tool's genuine Markdown audit report as output: Beijing <code>social-bj-2026 v0.1.0</code> (17 rules) over 3 rows — 2 fail / 1 pass with gaps / 0 pass; two findings — Li Na's declared base 7000 below the 7270 floor (about 67.50 CNY/month) and Wang Qiang's employer pension payment off the 16% rate (about -100.00 CNY/month) — plus 15 unchecked items and 4 parameter gaps. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>payroll_audit</code> tool result — the payroll CSV path and period <code>2026-07</code> as input and the tool's genuine Markdown audit report as output: Beijing <code>social-bj-2026 v0.1.0</code> (17 rules) over 3 rows — 2 fail / 1 pass with gaps / 0 pass; two findings — Li Na's declared base 7000 below the 7270 floor (about 67.50 CNY/month) and Wang Qiang's employer pension payment off the 16% rate (about -100.00 CNY/month) — plus 18 unchecked items and 4 parameter gaps. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-payroll-audit
 
@@ -17,10 +17,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-payroll-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-payroll-audit)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-payroll-audit/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-payroll-audit/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-payroll-audit?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-payroll-audit/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-payroll-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-payroll-audit)
@@ -86,7 +86,7 @@ It is an arithmetic and field-consistency check only: it does not file anything,
    payroll_audit: quickstart OK — output matches expected/result.json
    ```
 
-   The sample is 3 rows, 2 findings, 15 unchecked items and 4 parameter gaps; the expected result is in `samples/quickstart/expected/result.json`.
+   The sample is 3 rows, 2 findings, 18 unchecked items and 4 parameter gaps; the expected result is in `samples/quickstart/expected/result.json`.
 
 **Uninstall**: `dsh plugin --profile web remove dsh-payroll-audit` (or remove the row from the profile patch).
 
@@ -98,6 +98,7 @@ It is an arithmetic and field-consistency check only: it does not file anything,
 - **Impact amounts** — every firing rule computes an impact, e.g. a base below the floor reports the shortfall: `(7270 − 7000) × (16% + 8% + 2 × 0.5%) = 67.50`.
 - **Checkable citations** — every rule carries a `cite`; the citation table gives source, locator and quote, and `check:citations` is a separate gate.
 - **Reads spreadsheets directly** — `.xlsx` / `.xlsm` / `.csv` through `dsh-table-ingest`; no conversion step.
+- **Coverage and input modes** — the pack's `coverage` rules record unchecked items when required fields are absent; `modes` detect M1/M2/M3 from the supplied fields and cap the verdict (declaration-only input is at most `pass_with_gaps`). Optional `child_count` scales the child-education deduction cap (defaults to one child).
 
 ### What it answers
 
@@ -150,7 +151,7 @@ The file is read through `dsh-table-ingest`, so `.xlsx`, `.xlsm` and `.csv` all 
 ```text
 $ node samples/quickstart/run.mjs
 payroll_audit: 3 rows, 2 finding(s) — fail 2, review 0, pass_with_gaps 1, pass 0
-unchecked items: 15; parameter gaps: 4
+unchecked items: 18; parameter gaps: 4
 ```
 
 *Observed from `samples/quickstart/run.mjs:59-66`; expected summary in `samples/quickstart/expected/result.json`.*
@@ -209,7 +210,7 @@ Pure local arithmetic: per row it evaluates the pack's derived columns, then tes
 <details>
 <summary>It installs but the tool never appears, or `dsh plugin add` rejects the package?</summary>
 
-First confirm `pnpm run build` produced `lib/index.mjs` (that is what `package.json#main` points to), then confirm the host version is inside `>=0.2.1-0 <0.3.0`. A rejected package usually means the peer range does not match; do not force-install an older DSH core. When a rule does not run, read the report's "unchecked" section plus the tool's `uncheckedCount` and `parameterGaps`.
+First confirm `pnpm run build` produced `lib/index.mjs` (that is what `package.json#main` points to), then confirm the host version is inside `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`. A rejected package usually means the peer range does not match; do not force-install an older DSH core. When a rule does not run, read the report's "unchecked" section plus the tool's `uncheckedCount` and `parameterGaps`.
 
 </details>
 
@@ -243,7 +244,7 @@ Rule packs and parameter documents are plain YAML under the package's `rules/`, 
 
 | Dimension | Status |
 |---|---|
-| Harness | `engines.dsh` is `>=0.2.1-0 <0.3.0`; the `@deepseek-ai/dsh-tools` peer covers `0.1.x` and `0.2.x` |
+| Harness | `engines.dsh` is `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; the `@deepseek-ai/dsh-tools` peer range is `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` (covers `0.1.x`, `0.2.x` and `0.3.x`; 0.4 is rejected by the upper bound) |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | anywhere DSH runs (pure ESM, no native code, no network, no model call) |
 | Input | `.xlsx` / `.xlsm` / `.csv` (through `dsh-table-ingest`) |

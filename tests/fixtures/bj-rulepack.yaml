@@ -32,7 +32,7 @@ derived:
   - {name: hf_rate_max,          expr: "p('hf.fund.employee_max')"}
   - {name: injury_rate_min,      expr: "p('si.injury.employer_min')"}
   - {name: injury_rate_max,      expr: "p('si.injury.employer_max')"}
-  - {name: child_edu_cap,        expr: "p('iit.extra.child_edu_monthly')"}
+  - {name: child_edu_cap,        expr: "p('iit.extra.child_edu_monthly') * max(1, nz(child_count))"}
   - {name: hf_ceiling,           expr: "p('hf.base.ceiling')"}
   # 费率校验的基数：只做上限封顶，不做下限托底。
   # 下限违规由 r_si_01 单独报，若这里也托底，一个基数错误会被拆成"基数错+费率错"两条。
@@ -89,6 +89,7 @@ input_schema:
     overtime_multiplier: {type: number, enum: [1.5, 2, 3]}
     overtime_pay: {type: number}
     child_edu_deduction: {type: number, description: "本月子女教育扣除合计"}
+    child_count: {type: integer, description: "享受子女教育扣除的子女数（可选；不填按 1 人上限）"}
     prior_base: {type: number, description: "1~6 月使用的旧申报基数，用于补差核对"}
     months_at_prior_base: {type: integer}
     cum_income: {type: number}
@@ -322,7 +323,7 @@ rules:
       all_of:
         - {field: hf_employer_rate, op: exists}
         - {field: hf_employee_rate, op: exists}
-        - {field: hf_employer_rate, op: "!=", value: "$hf_employee_rate"}
+        - {field: hf_employer_rate, op: "!=", ref: hf_employee_rate}
     then: {verdict: review, severity: P2, reason_code: HF_PARTY_RATIO_UNEQUAL, cite: [c_bj_hf]}
     require_fields: [hf_employer_rate, hf_employee_rate]
     note: |

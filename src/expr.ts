@@ -290,26 +290,35 @@ function roundHalfUp(value: number, digits: number): number {
   return rounded / factor
 }
 
-/** Evaluate a parsed expression. A missing field or parameter is an error. */
-export function evaluate(node: Node, context: EvalContext): number {
+/** Evaluate a parsed expression. A missing field or parameter is an error unless handled by nz(). */
+function evaluateNode(node: Node, context: EvalContext, missingOk: boolean): number | undefined {
   switch (node.kind) {
     case 'number':
       return node.value
     case 'field': {
       const value = context.fields[node.name]
-      if (value === undefined) throw new ExprError(`字段 ${node.name} 没有值`)
+      if (value === undefined) {
+        if (missingOk) return undefined
+        throw new ExprError(`字段 ${node.name} 没有值`)
+      }
       return value
     }
     case 'param': {
       const value = context.params[node.key]
-      if (value === undefined) throw new ExprError(`参数 ${node.key} 未提供`)
+      if (value === undefined) {
+        if (missingOk) return undefined
+        throw new ExprError(`参数 ${node.key} 未提供`)
+      }
       return value
     }
-    case 'unary':
-      return -evaluate(node.operand, context)
+    case 'unary': {
+      const value = evaluateNode(node.operand, context, missingOk)
+      return value === undefined ? undefined : -value
+    }
     case 'binary': {
-      const left = evaluate(node.left, context)
-      const right = evaluate(node.right, context)
+      const left = evaluateNode(node.left, context, missingOk)
+      const right = evaluateNode(node.right, context, missingOk)
+      if (left === undefined || right === undefined) return undefined
       if (node.op === '/' && right === 0) throw new ExprError('除以零')
       switch (node.op) {
         case '+':
@@ -325,6 +334,11 @@ export function evaluate(node: Node, context: EvalContext): number {
     case 'literal':
       throw new ExprError('字符串字面量只能作为 bracket_* 的表名')
     case 'call': {
+      // nz() is the null-coalescing primitive: missing fields/params in its
+      // argument evaluate to zero instead of aborting the whole expression.
+      if (node.name === 'nz') {
+        return evaluateNode(node.args[0] as Node, context, true) ?? 0
+      }
       if (node.name === 'bracket_rate' || node.name === 'bracket_quick') {
         const [valueNode, nameNode] = node.args
         if (valueNode === undefined || nameNode?.kind !== 'literal') {
@@ -332,15 +346,16 @@ export function evaluate(node: Node, context: EvalContext): number {
         }
         const table = context.brackets?.[nameNode.value]
         if (table === undefined) throw new ExprError(`累进表 ${nameNode.value} 未提供`)
-        const value = evaluate(valueNode, context)
+        const value = evaluateNode(valueNode, context, missingOk)
+        if (value === undefined) return undefined
         const bracket = table.find((entry) => entry.upper === null || value <= entry.upper)
         if (bracket === undefined) throw new ExprError(`累进表 ${nameNode.value} 没有覆盖 ${value}`)
         return node.name === 'bracket_rate' ? bracket.rate : bracket.quick
       }
-      const args = node.args.map((arg) => evaluate(arg, context))
+      const evaluated = node.args.map((arg) => evaluateNode(arg, context, missingOk))
+      if (evaluated.some((value) => value === undefined)) return undefined
+      const args = evaluated as number[]
       switch (node.name) {
-        case 'nz':
-          return args[0] ?? 0
         case 'abs':
           return Math.abs(args[0] ?? 0)
         case 'round':
@@ -356,6 +371,13 @@ export function evaluate(node: Node, context: EvalContext): number {
       }
     }
   }
+}
+
+/** Evaluate a parsed expression. A missing field or parameter is an error. */
+export function evaluate(node: Node, context: EvalContext): number {
+  const value = evaluateNode(node, context, false)
+  if (value === undefined) throw new ExprError('表达式缺少字段或参数')
+  return value
 }
 
 /**

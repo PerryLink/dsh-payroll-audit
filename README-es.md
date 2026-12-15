@@ -17,10 +17,10 @@ Un plugin de auditoría de nómina para DeepSeek Harness, pensado para nóminas,
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-payroll-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-payroll-audit)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-payroll-audit/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-payroll-audit/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-payroll-audit?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-payroll-audit/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-payroll-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-payroll-audit)
@@ -150,7 +150,7 @@ El archivo se lee mediante `dsh-table-ingest`, así que `.xlsx`, `.xlsm` y `.csv
 ```text
 $ node samples/quickstart/run.mjs
 payroll_audit: 3 rows, 2 finding(s) — fail 2, review 0, pass_with_gaps 1, pass 0
-unchecked items: 15; parameter gaps: 4
+unchecked items: 18; parameter gaps: 4
 ```
 
 *Observed from `samples/quickstart/run.mjs:59-66`; expected summary in `samples/quickstart/expected/result.json`.*
@@ -209,7 +209,7 @@ Aritmética local pura: por fila evalúa las columnas derivadas del paquete y lu
 <details>
 <summary>Se instala pero la herramienta no aparece, ¿o `dsh plugin add` rechaza el paquete?</summary>
 
-Primero confirma que `pnpm run build` produjo `lib/index.mjs` (es lo que apunta `package.json#main`); después confirma que la versión del host está dentro de `>=0.2.1-0 <0.3.0`. Un paquete rechazado suele significar que el rango de peers no coincide; no fuerces la instalación de un núcleo DSH antiguo. Cuando una regla no se ejecuta, lee la sección «no verificado» del informe y los valores `uncheckedCount` y `parameterGaps` de la herramienta.
+Primero confirma que `pnpm run build` produjo `lib/index.mjs` (es lo que apunta `package.json#main`); después confirma que la versión del host está dentro de `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`. Un paquete rechazado suele significar que el rango de peers no coincide; no fuerces la instalación de un núcleo DSH antiguo. Cuando una regla no se ejecuta, lee la sección «no verificado» del informe y los valores `uncheckedCount` y `parameterGaps` de la herramienta.
 
 </details>
 
@@ -243,7 +243,7 @@ Los paquetes de reglas y los documentos de parámetros son YAML simple bajo `rul
 
 | Dimensión | Estado |
 |---|---|
-| Harness | `engines.dsh` es `>=0.2.1-0 <0.3.0`; el peer `@deepseek-ai/dsh-tools` cubre `0.1.x` y `0.2.x` |
+| Harness | `engines.dsh` es `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; el peer `@deepseek-ai/dsh-tools` tiene el rango `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` (cubre `0.1.x`, `0.2.x` y `0.3.x`; `0.4` queda rechazado por el límite superior) |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | donde sea que corra DSH (ESM puro, sin código nativo, sin red, sin llamadas a modelos) |
 | Entrada | `.xlsx` / `.xlsm` / `.csv` (mediante `dsh-table-ingest`) |

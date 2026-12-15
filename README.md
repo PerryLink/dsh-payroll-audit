@@ -17,10 +17,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-payroll-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-payroll-audit)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-payroll-audit/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-payroll-audit/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-payroll-audit?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-payroll-audit/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-payroll-audit?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-payroll-audit)
@@ -86,7 +86,7 @@ dsh plugin --profile <name> add dsh-payroll-audit
    payroll_audit: quickstart OK — output matches expected/result.json
    ```
 
-   样例输出为 3 行、2 条差异、15 个未核验项、4 个参数缺口；期望结果在 `samples/quickstart/expected/result.json`。
+   样例输出为 3 行、2 条差异、18 个未核验项、4 个参数缺口；期望结果在 `samples/quickstart/expected/result.json`。
 
 **卸载**：`dsh plugin --profile web remove dsh-payroll-audit`（或从 profile patch 删掉该行）。
 
@@ -98,6 +98,7 @@ dsh plugin --profile <name> add dsh-payroll-audit
 - **影响金额** —— 每条命中规则算出影响，例如基数低于下限时报少缴金额：`(7270 − 7000) × (16% + 8% + 2 × 0.5%) = 67.50`。
 - **引文可核** —— 每条规则带 `cite`，引用表给出出处、定位与引文；`check:citations` 是独立门禁。
 - **表格直读** —— 经 `dsh-table-ingest` 读 `.xlsx` / `.xlsm` / `.csv`，不要求先转格式。
+- **覆盖率与输入模式** —— 规则包 `coverage` 按字段齐备度记录未核验项；`modes` 按输入字段识别 M1/M2/M3 并施加 verdict 上限（仅申报表最多 `pass_with_gaps`）。可选 `child_count` 决定子女教育扣除合计上限（默认按 1 人）。
 
 ### 它回答什么
 
@@ -150,7 +151,7 @@ dsh plugin --profile <name> add dsh-payroll-audit
 ```text
 $ node samples/quickstart/run.mjs
 payroll_audit: 3 rows, 2 finding(s) — fail 2, review 0, pass_with_gaps 1, pass 0
-unchecked items: 15; parameter gaps: 4
+unchecked items: 18; parameter gaps: 4
 ```
 
 *Observed from `samples/quickstart/run.mjs:59-66`; expected summary in `samples/quickstart/expected/result.json`.*
@@ -209,7 +210,7 @@ profile patch 覆盖示例：
 <details>
 <summary>装上了但工具不出现，或 `dsh plugin add` 拒绝这个包？</summary>
 
-先确认 `pnpm run build` 产出了 `lib/index.mjs`（`package.json#main` 指向它）；再确认宿主版本落在 `>=0.2.1-0 <0.3.0`。包被拒通常是 peer 范围不匹配，不要强行装旧版 DSH 核心。规则没执行时，读报告里的「未核验项」与工具返回的 `uncheckedCount`、`parameterGaps`。
+先确认 `pnpm run build` 产出了 `lib/index.mjs`（`package.json#main` 指向它）；再确认宿主版本落在 `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`。包被拒通常是 peer 范围不匹配，不要强行装旧版 DSH 核心。规则没执行时，读报告里的「未核验项」与工具返回的 `uncheckedCount`、`parameterGaps`。
 
 </details>
 
@@ -243,7 +244,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.3.0`；peer 依赖 `@deepseek-ai/dsh-tools` 覆盖 `0.1.x` 与 `0.2.x` |
+| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；peer 依赖 `@deepseek-ai/dsh-tools` 范围为 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`（覆盖 `0.1.x` / `0.2.x` / `0.3.x`；`0.4` 被上界拒绝） |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处（纯 ESM、无原生代码、无网络、无模型调用） |
 | 输入 | `.xlsx` / `.xlsm` / `.csv`（经 `dsh-table-ingest`） |

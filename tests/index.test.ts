@@ -78,6 +78,11 @@ describe('expression language', () => {
     expect(evaluate(parseExpr("bracket_rate(iit_taxable_cum, 'iit.withholding')"), context)).toBe(0.03)
   })
 
+  it('treats a missing field inside nz as zero', () => {
+    expect(evaluate(parseExpr('base_declared + nz(missing_field)'), context)).toBe(7000)
+    expect(evaluate(parseExpr('nz(missing_field + 1)'), context)).toBe(0)
+  })
+
   it('refuses a string literal outside a bracket lookup', () => {
     // Parsing accepts the literal; evaluating it is what fails, because a string
     // is only meaningful as a table name for bracket_rate/bracket_quick.
@@ -182,6 +187,36 @@ describe('audit', () => {
     expect(finding?.impactUnit).toContain('CNY')
   })
 
+  it('derives net pay even when optional deduction columns are absent', () => {
+    const { pack, params } = beijing()
+    const result = audit(pack, params, [belowFloorRow()])
+    const row = result.rows[0]
+    expect(row?.derived.net_delta).toBeCloseTo(0, 2)
+    expect(row?.outcomes.find((o) => o.ruleId === 'r_pay_01_net_pay_mismatch')?.verdict).not.toBe(
+      'skipped',
+    )
+  })
+
+  it('evaluates the housing-fund employer/employee rate comparison', () => {
+    const { pack, params } = beijing()
+    const result = audit(pack, params, [{ ...belowFloorRow(), hf_employer_rate: '0.08' }])
+    const outcome = result.rows[0]?.outcomes.find(
+      (o) => o.ruleId === 'r_hf_03_party_ratio_unequal',
+    )
+    expect(outcome?.verdict).toBe('review')
+  })
+
+  it('honours a numeric tolerance on inequality comparisons', () => {
+    const { pack, params } = beijing()
+    const result = audit(pack, params, [
+      { ...belowFloorRow(), base_declared: '10000', ee_unemployment: '49.5' },
+    ])
+    const outcome = result.rows[0]?.outcomes.find(
+      (o) => o.ruleId === 'r_si_05_unemployment_mismatch',
+    )
+    expect(outcome?.verdict).not.toBe('fail')
+  })
+
   it('does not report a high earner whose base is already capped', () => {
     const { pack, params } = beijing()
     const capped = {
@@ -232,5 +267,33 @@ describe('audit', () => {
         expect(outcome.citations.length, `规则 ${outcome.ruleId} 没有引文`).toBeGreaterThan(0)
       }
     }
+  })
+})
+
+describe('Round 2 child education and coverage', () => {
+  it('scales the child-education cap by an optional child_count', () => {
+    const { pack, params } = beijing()
+    const two = audit(pack, params, [{ ...belowFloorRow(), child_edu_deduction: '4000', child_count: '2' }])
+    expect(two.rows[0]?.outcomes.find((o) => o.ruleId === 'r_iit_02_special_deduction_over_cap')?.verdict).not.toBe('fail')
+    const implicit = audit(pack, params, [{ ...belowFloorRow(), child_edu_deduction: '4000' }])
+    expect(implicit.rows[0]?.outcomes.find((o) => o.ruleId === 'r_iit_02_special_deduction_over_cap')?.verdict).toBe('fail')
+  })
+
+  it('reports a declared coverage item as unchecked when its required fields are missing', () => {
+    const { pack, params } = beijing()
+    const result = audit(pack, params, [belowFloorRow()])
+    expect(result.rows[0]?.unchecked.some((item) => item.ruleId === 'coverage:C_IIT')).toBe(true)
+  })
+
+  it('caps a declaration-only input at pass_with_gaps and records the detected mode', () => {
+    const { pack, params } = beijing()
+    const row = {
+      employee_id: 'E100', employee_name: '李四', city_code: '110000', period: '2026-07', person_type: 'regular',
+      base_declared: '8000', employer_pension: '1280.00', employee_pension: '640.00',
+      insurance_set: 'pension,medical,unemployment,injury',
+    }
+    const result = audit(pack, params, [row])
+    expect(result.rows[0]?.unchecked.some((item) => item.ruleId === 'mode:M1_declaration_only')).toBe(true)
+    expect(result.rows[0]?.verdict).toBe('pass_with_gaps')
   })
 })
