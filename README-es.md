@@ -6,13 +6,13 @@
 
 # dsh-payroll-audit
 
-Versión actual `0.1.13`.
+Versión actual `0.1.14`.
 
 **Verifica una hoja de nómina línea por línea contra parámetros publicados de seguridad social, fondo de vivienda e impuesto sobre la renta: cada diferencia con su motivo, su cláusula y su importe.**
 
 Un plugin de auditoría de nómina para DeepSeek Harness, pensado para nóminas, RR. HH. y finanzas: le das una hoja de nómina y comprueba en cada fila la base de cotización, los tipos, la cobertura de seguros, el encadenamiento bruto-neto y la retención acumulada. Un parámetro que nunca se obtuvo se informa como no verificado: «no comprobado» nunca se presenta como «cumple».
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

@@ -6,13 +6,13 @@
 
 # dsh-payroll-audit
 
-Versão atual `0.1.13`.
+Versão atual `0.1.14`.
 
 **Confira uma folha de pagamento linha por linha contra parâmetros publicados de previdência, fundo de garantia e imposto de renda — cada diferença com motivo, cláusula e valor.**
 
 Um plugin de auditoria de folha de pagamento para o DeepSeek Harness, feito para folha, RH e finanças: você entrega uma folha e ele confere em cada linha a base de contribuição, as alíquotas, a cobertura de seguros, a conta bruto-líquido e a retenção acumulada. Parâmetro que nunca foi obtido é reportado como não verificado: «não conferido» nunca é apresentado como «em conformidade».
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
