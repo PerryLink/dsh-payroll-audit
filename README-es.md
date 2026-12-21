@@ -6,7 +6,7 @@
 
 # dsh-payroll-audit
 
-Versión actual `0.1.15`.
+Versión actual `0.1.16`.
 
 **Verifica una hoja de nómina línea por línea contra parámetros publicados de seguridad social, fondo de vivienda e impuesto sobre la renta: cada diferencia con su motivo, su cláusula y su importe.**
 

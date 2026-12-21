@@ -6,7 +6,7 @@
 
 # dsh-payroll-audit
 
-Current version `0.1.15`.
+Current version `0.1.16`.
 
 **Check a payroll sheet line by line against published social-insurance, housing-fund and income-tax parameters — every difference with its reason, clause and amount.**
 
