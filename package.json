@@ -1,6 +1,6 @@
 {
   "name": "dsh-payroll-audit",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "按已公开的社保、公积金与个税参数逐行核对工资表，输出差异金额、条款引文、未核验项与参数缺口报告。",
   "type": "module",
   "main": "lib/index.mjs",
