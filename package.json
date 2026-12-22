@@ -1,7 +1,7 @@
 {
   "name": "dsh-payroll-audit",
   "version": "0.1.16",
-  "description": "按已核实的社保/公积金/个税参数核对工资表，逐条给出差异与依据，不代申报。",
+  "description": "按已公开的社保、公积金与个税参数逐行核对工资表，输出差异金额、条款引文、未核验项与参数缺口报告。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/*",
     "samples",
     "TROUBLESHOOTING.md",
