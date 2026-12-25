@@ -5,7 +5,7 @@
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · स्थानीय केवल-पठन ऑडिट, कोई नेटवर्क कॉल नहीं, कोई मॉडल कॉल नहीं
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · स्थानीय केवल-पठन ऑडिट, कोई नेटवर्क कॉल नहीं, कोई मॉडल कॉल नहीं
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -82,7 +82,7 @@ node samples/quickstart/run.mjs --check
 
 | आयाम | आवश्यकता |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | रनटाइम निर्भरताएँ | `dsh-table-ingest ^0.2.1` |
 | इनपुट प्रारूप | `.xlsx` / `.xlsm` / `.csv` (`period` कॉलम न होने पर `period` स्पष्ट रूप से पास करें) |

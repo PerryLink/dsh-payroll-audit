@@ -5,7 +5,7 @@
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Auditoria local somente leitura, sem chamadas de rede nem chamadas de modelo
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Auditoria local somente leitura, sem chamadas de rede nem chamadas de modelo
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -82,7 +82,7 @@ Configure `timeoutMs` (padrão `120000`), `rulePackFile` (padrão `rules/payroll
 
 | Dimensão | Requisito |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Dependências de execução | `dsh-table-ingest ^0.2.1` |
 | Formatos de entrada | `.xlsx` / `.xlsm` / `.csv` (passe `period` se a planilha omitir a coluna `period`) |

@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Local read-only audit, no network calls, no model calls
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Local read-only audit, no network calls, no model calls
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -82,7 +82,7 @@ Configure `timeoutMs` (default `120000`), `rulePackFile` (default `rules/payroll
 
 | Dimension | Requirement |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Runtime Dependencies | `dsh-table-ingest ^0.2.1` |
 | Input Formats | `.xlsx` / `.xlsm` / `.csv` (pass `period` if the sheet omits a `period` column) |
