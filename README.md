@@ -27,6 +27,13 @@ dsh plugin --profile <name> add dsh-payroll-audit
 # 例如：dsh plugin --profile web add dsh-payroll-audit
 ```
 
+### 装完后第一句试试
+
+> 用自带样例核对一张工资表，告诉我哪些人不通过、未核验项和参数缺口各有多少。
+
+*(自带样例路径：`samples/quickstart/input/payroll-2026-07.csv`，零准备直接可测)*
+
+
 2. 最小配置（`cordis.patch.yml`，默认使用北京 2026-07 规则包）：
 
 ```yaml
@@ -42,6 +49,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 卸载命令：`dsh plugin --profile web remove dsh-payroll-audit`。
+
+**首跑对话示例**：*「用 `dsh-payroll-audit` 按北京 2026-07 规则包核验随包 3 行工资表样例，列出每行四态判定（`fail` / `review` / `pass_with_gaps` / `pass`）与异常原因。」*
 
 ## 核心能力
 

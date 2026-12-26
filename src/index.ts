@@ -10,6 +10,8 @@ import { audit } from './engine.ts'
 import { loadRulePack } from './engine.ts'
 import { loadParams } from './params.ts'
 import { renderMarkdown } from './report.ts'
+import { registerPluginSkill } from './skill.ts'
+import { COMMAND_NAME, registerPayrollAuditCommand } from './command.ts'
 
 export const name = 'dsh-payroll-audit'
 export const inject = ['tools']
@@ -17,6 +19,7 @@ export { Config }
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
 export const TOOL_NAME = 'payroll_audit'
+export { COMMAND_NAME }
 
 /**
  * Resolve a package-owned file such as the rule pack.
@@ -50,6 +53,26 @@ export function resolvePackageFile(relative: string): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(() => {
+        const dispose = registerPluginSkill(skillCtx)
+        return () => dispose?.()
+      }, 'payroll-audit.skill')
+    } else {
+      registerPluginSkill(skillCtx)
+    }
+  })
+  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+    if (typeof cmdCtx.effect === 'function') {
+      cmdCtx.effect(() => {
+        const dispose = registerPayrollAuditCommand(cmdCtx, config, resolvePackageFile)
+        return () => dispose?.()
+      }, 'payroll-audit.command')
+    } else {
+      registerPayrollAuditCommand(cmdCtx, config, resolvePackageFile)
+    }
+  })
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,

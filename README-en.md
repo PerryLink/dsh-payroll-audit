@@ -27,6 +27,13 @@ dsh plugin --profile <name> add dsh-payroll-audit
 # e.g., dsh plugin --profile web add dsh-payroll-audit
 ```
 
+### Try this first after install
+
+> 用自带样例核对一张工资表，告诉我哪些人不通过、未核验项和参数缺口各有多少。
+
+*(Bundled sample: `samples/quickstart/input/payroll-2026-07.csv`)*
+
+
 2. Minimal configuration (`cordis.patch.yml`, defaults to Beijing 2026-07 rules):
 
 ```yaml
@@ -42,6 +49,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 Uninstall with `dsh plugin --profile web remove dsh-payroll-audit`.
+
+**First-run chat prompt:** *"Audit the bundled 3-row Beijing 2026-07 payroll sample with `dsh-payroll-audit` and list each row's verdict (`fail` / `review` / `pass_with_gaps` / `pass`)."*
 
 ## Core Capabilities
 
