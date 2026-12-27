@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地只读核对、无网络请求、无模型调用
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地只读核对、无网络请求、无模型调用
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -52,6 +52,11 @@ node samples/quickstart/run.mjs --check
 
 **首跑对话示例**：*「用 `dsh-payroll-audit` 按北京 2026-07 规则包核验随包 3 行工资表样例，列出每行四态判定（`fail` / `review` / `pass_with_gaps` / `pass`）与异常原因。」*
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **逐行四态判定阶梯**：区分 `fail`、`review`、`pass_with_gaps` 与 `pass`。只要存在未执行规则或参数缺口，该行最高为 `pass_with_gaps`，绝不将未查验渲染为合规。
@@ -91,7 +96,7 @@ node samples/quickstart/run.mjs --check
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 运行时依赖 | `dsh-table-ingest ^0.2.1` |
 | 输入格式 | `.xlsx` / `.xlsm` / `.csv`（无 `period` 列时须显式传 `period`） |

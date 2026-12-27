@@ -53,7 +53,8 @@ export function resolvePackageFile(relative: string): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
     if (typeof skillCtx.effect === 'function') {
       skillCtx.effect(() => {
         const dispose = registerPluginSkill(skillCtx)
@@ -117,14 +118,18 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
+        const signal =
+          fiberSignal && typeof AbortSignal.any === 'function'
+            ? AbortSignal.any([fiberSignal, exec.signal])
+            : exec.signal
         if (args.file === undefined || args.file.trim() === '') throw new Error('必须提供 file')
         const path = resolve(args.file)
-        exec.signal.throwIfAborted()
-        const buffer = await readFile(path)
+        signal.throwIfAborted()
+        const buffer = await readFile(path, { signal })
 
         const packPath = resolvePackageFile(args.rulePackFile?.trim() || config.rulePackFile)
         const paramsPath = resolvePackageFile(args.paramsFile?.trim() || config.paramsFile)
-        const pack = loadRulePack(await readFile(packPath, 'utf8'))
+        const pack = loadRulePack(await readFile(packPath, { encoding: 'utf8', signal }))
 
         const ingested = ingestToTable(buffer, path)
         if (!ingested.ok || ingested.table === undefined) {
@@ -134,8 +139,8 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
         const period = args.period?.trim() || rows[0]?.['period'] || ''
         if (period === '') throw new Error('无法确定工资所属期：请传入 period（形如 2026-07），或让表中含 period 列')
 
-        const params = loadParams(await readFile(paramsPath, 'utf8'), period)
-        exec.signal.throwIfAborted()
+        const params = loadParams(await readFile(paramsPath, { encoding: 'utf8', signal }), period)
+        signal.throwIfAborted()
 
         const result = audit(pack, params, rows)
         const markdown = renderMarkdown(result, path)
