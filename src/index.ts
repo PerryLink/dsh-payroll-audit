@@ -12,6 +12,7 @@ import { loadParams } from './params.ts'
 import { renderMarkdown } from './report.ts'
 import { registerPluginSkill } from './skill.ts'
 import { COMMAND_NAME, registerPayrollAuditCommand } from './command.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-payroll-audit'
 export const inject = ['tools']
@@ -53,11 +54,10 @@ export function resolvePackageFile(relative: string): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  const fiberSignal = fiber?.signal
-  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
+  if (!isFiberLive(ctx)) return () => {}
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { fiber?: { isDisposed?: boolean; signal?: AbortSignal }; effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
-    if (skillCtx.fiber?.isDisposed || skillCtx.fiber?.signal?.aborted) return
+    if (!isFiberLive(skillCtx)) return
     if (typeof skillCtx.effect === 'function') {
       skillCtx.effect(() => {
         const dispose = registerPluginSkill(skillCtx)
@@ -68,7 +68,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
     }
   })
   ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { fiber?: { isDisposed?: boolean; signal?: AbortSignal }; effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
-    if (cmdCtx.fiber?.isDisposed || cmdCtx.fiber?.signal?.aborted) return
+    if (!isFiberLive(cmdCtx)) return
     if (typeof cmdCtx.effect === 'function') {
       cmdCtx.effect(() => {
         const dispose = registerPayrollAuditCommand(cmdCtx, config, resolvePackageFile)
