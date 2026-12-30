@@ -53,8 +53,11 @@ export function resolvePackageFile(relative: string): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
-  ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
+  ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { fiber?: { isDisposed?: boolean; signal?: AbortSignal }; effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (skillCtx.fiber?.isDisposed || skillCtx.fiber?.signal?.aborted) return
     if (typeof skillCtx.effect === 'function') {
       skillCtx.effect(() => {
         const dispose = registerPluginSkill(skillCtx)
@@ -64,7 +67,8 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       registerPluginSkill(skillCtx)
     }
   })
-  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { fiber?: { isDisposed?: boolean; signal?: AbortSignal }; effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+    if (cmdCtx.fiber?.isDisposed || cmdCtx.fiber?.signal?.aborted) return
     if (typeof cmdCtx.effect === 'function') {
       cmdCtx.effect(() => {
         const dispose = registerPayrollAuditCommand(cmdCtx, config, resolvePackageFile)
@@ -118,72 +122,85 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
-        const signal =
-          fiberSignal && typeof AbortSignal.any === 'function'
-            ? AbortSignal.any([fiberSignal, exec.signal])
-            : exec.signal
-        if (args.file === undefined || args.file.trim() === '') throw new Error('必须提供 file')
-        const path = resolve(args.file)
-        signal.throwIfAborted()
-        const buffer = await readFile(path, { signal })
-
-        const packPath = resolvePackageFile(args.rulePackFile?.trim() || config.rulePackFile)
-        const paramsPath = resolvePackageFile(args.paramsFile?.trim() || config.paramsFile)
-        const pack = loadRulePack(await readFile(packPath, { encoding: 'utf8', signal }))
-
-        const ingested = ingestToTable(buffer, path)
-        if (!ingested.ok || ingested.table === undefined) {
-          throw new Error(`无法从 ${path} 抽出表格：${ingested.error ?? '未知原因'}`)
+        const controller = new AbortController()
+        const onFiberAbort = () => controller.abort(fiberSignal?.reason)
+        const onExecAbort = () => controller.abort(exec.signal.reason)
+        if (fiberSignal?.aborted) {
+          controller.abort(fiberSignal.reason)
+        } else if (exec.signal.aborted) {
+          controller.abort(exec.signal.reason)
+        } else {
+          fiberSignal?.addEventListener('abort', onFiberAbort, { once: true })
+          exec.signal.addEventListener('abort', onExecAbort, { once: true })
         }
-        const rows = ingested.table.rows
-        const period = args.period?.trim() || rows[0]?.['period'] || ''
-        if (period === '') throw new Error('无法确定工资所属期：请传入 period（形如 2026-07），或让表中含 period 列')
+        const signal = controller.signal
+        try {
+          if (args.file === undefined || args.file.trim() === '') throw new Error('必须提供 file')
+          const path = resolve(args.file)
+          signal.throwIfAborted()
+          const buffer = await readFile(path, { signal })
 
-        const params = loadParams(await readFile(paramsPath, { encoding: 'utf8', signal }), period)
-        signal.throwIfAborted()
+          const packPath = resolvePackageFile(args.rulePackFile?.trim() || config.rulePackFile)
+          const paramsPath = resolvePackageFile(args.paramsFile?.trim() || config.paramsFile)
+          const pack = loadRulePack(await readFile(packPath, { encoding: 'utf8', signal }))
 
-        const result = audit(pack, params, rows)
-        const markdown = renderMarkdown(result, path)
-        const findingCount = result.rows.reduce(
-          (total, row) => total + row.outcomes.filter((o) => o.verdict === 'fail' || o.verdict === 'review').length,
-          0,
-        )
-        const uncheckedCount = result.rows.reduce((total, row) => total + row.unchecked.length, 0)
+          const ingested = ingestToTable(buffer, path)
+          if (!ingested.ok || ingested.table === undefined) {
+            throw new Error(`无法从 ${path} 抽出表格：${ingested.error ?? '未知原因'}`)
+          }
+          const rows = ingested.table.rows
+          const period = args.period?.trim() || rows[0]?.['period'] || ''
+          if (period === '') throw new Error('无法确定工资所属期：请传入 period（形如 2026-07），或让表中含 period 列')
 
-        return {
-          plugin: name,
-          target: path,
-          pack: `${pack.id} v${pack.version}`,
-          city: params.city,
-          summary: result.summary,
-          rowCount: result.rows.length,
-          findingCount,
-          uncheckedCount,
-          parameterGaps: params.gaps.map((gap) => `${gap.key}: ${gap.reason}`),
-          markdown,
-          resultJson: JSON.stringify({
-            pack: pack.id,
+          const params = loadParams(await readFile(paramsPath, { encoding: 'utf8', signal }), period)
+          signal.throwIfAborted()
+
+          const result = audit(pack, params, rows)
+          const markdown = renderMarkdown(result, path)
+          const findingCount = result.rows.reduce(
+            (total, row) => total + row.outcomes.filter((o) => o.verdict === 'fail' || o.verdict === 'review').length,
+            0,
+          )
+          const uncheckedCount = result.rows.reduce((total, row) => total + row.unchecked.length, 0)
+
+          return {
+            plugin: name,
+            target: path,
+            pack: `${pack.id} v${pack.version}`,
             city: params.city,
-            period,
             summary: result.summary,
-            rows: result.rows.map((row) => ({
-              row: row.row,
-              employeeId: row.employeeId,
-              verdict: row.verdict,
-              unchecked: row.unchecked,
-              findings: row.outcomes
-                .filter((o) => o.verdict === 'fail' || o.verdict === 'review')
-                .map((o) => ({
-                  ruleId: o.ruleId,
-                  reasonCode: o.reasonCode,
-                  severity: o.severity,
-                  impact: o.impact,
-                  unit: o.impactUnit,
-                  citations: o.citations.map((c) => c.id),
-                })),
-            })),
-            parameterGaps: params.gaps,
-          }),
+            rowCount: result.rows.length,
+            findingCount,
+            uncheckedCount,
+            parameterGaps: params.gaps.map((gap) => `${gap.key}: ${gap.reason}`),
+            markdown,
+            resultJson: JSON.stringify({
+              pack: pack.id,
+              city: params.city,
+              period,
+              summary: result.summary,
+              rows: result.rows.map((row) => ({
+                row: row.row,
+                employeeId: row.employeeId,
+                verdict: row.verdict,
+                unchecked: row.unchecked,
+                findings: row.outcomes
+                  .filter((o) => o.verdict === 'fail' || o.verdict === 'review')
+                  .map((o) => ({
+                    ruleId: o.ruleId,
+                    reasonCode: o.reasonCode,
+                    severity: o.severity,
+                    impact: o.impact,
+                    unit: o.impactUnit,
+                    citations: o.citations.map((c) => c.id),
+                  })),
+              })),
+              parameterGaps: params.gaps,
+            }),
+          }
+        } finally {
+          fiberSignal?.removeEventListener('abort', onFiberAbort)
+          exec.signal.removeEventListener('abort', onExecAbort)
         }
       },
     }),
